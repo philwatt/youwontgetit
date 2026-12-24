@@ -1,0 +1,22 @@
+name: Writer app tests
+
+on:
+  pull_request:
+    paths:
+      - "static/write/**"
+      - "tests/writer/**"
+      - ".github/workflows/writer-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run tests
+        run: node --test tests/writer/*.test.mjs
